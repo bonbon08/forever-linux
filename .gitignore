@@ -1,0 +1,38 @@
+# Eigene Inhalte aus Amiga Forever / C64 Forever (forever.py import) - nie veroeffentlichen
+/data/
+/amiga/
+/c64/
+/forever/skin/
+
+# Livesystem-Bau
+/iso/work/
+/iso/*.log
+*.iso
+
+# Sicherheitsnetz: keine Disk-Images, ROMs, Installer oder Titelpakete
+*.msi
+*.rp9
+*.rp-skin
+*.rom
+*.key
+*.adf
+*.adz
+*.dms
+*.hdf
+*.hdz
+*.ipf
+*.iso
+*.cue
+*.bin
+*.d64
+*.d71
+*.d81
+*.g64
+*.t64
+*.tap
+*.prg
+*.crt
+*.chm
+
+__pycache__/
+*.pyc
