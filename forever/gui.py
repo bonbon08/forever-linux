@@ -1614,7 +1614,7 @@ class MainWindow(QMainWindow):
                 "Das Spiel startet jetzt in einem Fenster. Spiele moeglichst viel davon und schliesse es dann: "
                 "Was dabei laeuft, wird uebersetzt.")
         if QMessageBox.question(self, "Natives Programm", f"{t.title}\n\n{text}\n\nNicht jedes Spiel laeuft: "
-                                "Wer Dateien ueber AmigaDOS laedt, wird nicht unterstuetzt.",
+                                "AmigaDOS ist nur teilweise nachgebaut, manche Spiele bleiben haengen.",
                                 QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel) \
                 != QMessageBox.StandardButton.Ok:
             return

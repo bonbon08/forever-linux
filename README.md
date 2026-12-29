@@ -95,8 +95,8 @@ Weitere Durchgänge ergänzen das Gelernte.
     bin/forever.py native disk1.adf disk2.adf -o spiel     # auch .adz und SuperCard-Pro-Abtastungen (.scp)
     bin/forever.py native --aga disk1.adf -o spiel         # AGA-Spiel, läuft im Interpreter
 
-**Nicht jedes Spiel läuft.** Gute Aussichten haben Spiele mit eigenem Lader. Was Dateien über AmigaDOS lädt, von Festplatte oder CD startet
-oder einen Kopierschutz mit Zeitmessung hat, geht nicht. Das fertige Programm enthält das Spiel und darf nicht weitergegeben werden.
+**Nicht jedes Spiel läuft.** Gute Aussichten haben Spiele mit eigenem Lader. AmigaDOS ist nur teilweise nachgebaut: Mehrere damit getestete Spiele laufen,
+andere bleiben vielleicht hängen. Was von Festplatte oder CD startet, geht nicht. Das fertige Programm enthält das Spiel und darf nicht weitergegeben werden.
 
 ## RP9-Toolbox
 

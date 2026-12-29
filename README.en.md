@@ -91,8 +91,8 @@ Further passes add to what was learned.
     bin/forever.py native disk1.adf disk2.adf -o game      # also .adz and SuperCard Pro dumps (.scp)
     bin/forever.py native --aga disk1.adf -o game          # AGA game, runs in the interpreter
 
-**Not every game runs.** Games with their own loader have good chances. Anything that loads files through AmigaDOS, starts from hard disk or CD, or
-has copy protection that measures timing will not work. The finished program contains the game and must not be passed on.
+**Not every game runs.** Games with their own loader have good chances. AmigaDOS is only partly recreated: several games tested with it
+run, others may hang. Anything that starts from hard disk or CD will not work. The finished program contains the game and must not be passed on.
 
 ## RP9 toolbox
 
