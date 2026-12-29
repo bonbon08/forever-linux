@@ -22,7 +22,7 @@ from PyQt6.QtWidgets import (
     QColorDialog, QProgressBar, QGridLayout, QSizePolicy, QFrame, QStackedWidget,
 )
 
-from . import core, rp9tool, imagebuilder
+from . import core, rp9tool, imagebuilder, native
 from .core import BASE, DATA, Title
 
 SKIN = DATA / "skin"
@@ -1310,6 +1310,7 @@ class MainWindow(QMainWindow):
         self.act(m, "&Entpacken nach ...", self.extract_selected)
         self.act(m, "Im &Dateimanager zeigen", self.reveal_selected)
         self.act(m, "Als bootfaehiges &Image ...", lambda: self.image_builder(self.selected_paths()))
+        self.act(m, "Als &natives Programm bauen ...", self.build_native)
         m.addSeparator()
         self.act(m, "Eigenen Titel &loeschen", self.delete_selected, "Delete")
         m = mb.addMenu("&Ansicht")
@@ -1449,8 +1450,13 @@ class MainWindow(QMainWindow):
                                                 "Windows-Installer (*.msi)")
         if not files:
             return
+        if self.run_logged("Inhalte uebernehmen", ["import", *files], "Import fehlgeschlagen."):
+            self.switch_platform(self.platform)
+
+    def run_logged(self, title, args, failed):
+        """forever.py in einem Fenster mit Protokoll ausfuehren; True bei Erfolg."""
         dlg = QDialog(self)
-        dlg.setWindowTitle("Inhalte uebernehmen")
+        dlg.setWindowTitle(title)
         dlg.resize(640, 320)
         v = QVBoxLayout(dlg)
         log = QPlainTextEdit(readOnly=True)
@@ -1459,6 +1465,7 @@ class MainWindow(QMainWindow):
         bar.setRange(0, 0)
         v.addWidget(bar)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        german_buttons(bb)
         bb.rejected.connect(dlg.reject)
         bb.setEnabled(False)
         v.addWidget(bb)
@@ -1466,17 +1473,18 @@ class MainWindow(QMainWindow):
         proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         proc.readyReadStandardOutput.connect(
             lambda: log.appendPlainText(bytes(proc.readAllStandardOutput()).decode(errors="replace").rstrip()))
+        result = []
 
         def done(code, _status):
+            result.append(code)
             bar.setVisible(False)
             bb.setEnabled(True)
-            log.appendPlainText("\nFertig." if code == 0 else "\nImport fehlgeschlagen.")
-            if code == 0:
-                self.switch_platform(self.platform)
+            log.appendPlainText("\nFertig." if code == 0 else f"\n{failed}")
 
         proc.finished.connect(done)
-        proc.start(sys.executable, ["-u", str(CLI), "import", *files])
+        proc.start(sys.executable, ["-u", str(CLI), *args])
         dlg.exec()
+        return result == [0]
 
     def tree_changed(self):
         items = self.tree.selectedItems()
@@ -1519,6 +1527,8 @@ class MainWindow(QMainWindow):
         m.addAction("Aus Favoriten entfernen" if fav else "Zu Favoriten", self.toggle_fav)
         m.addSeparator()
         m.addAction("Als bootfaehiges Image ...", lambda: self.image_builder(self.selected_paths()))
+        if self.platform == "amiga":
+            m.addAction("Als natives Programm bauen ...", self.build_native)
         m.addAction("Pruefen", self.check_selected)
         m.addAction("Entpacken nach ...", self.extract_selected)
         m.addAction("Im Dateimanager zeigen", self.reveal_selected)
@@ -1578,6 +1588,39 @@ class MainWindow(QMainWindow):
 
     def image_builder(self, preselect=()):
         ImageBuilderDialog(self, self.platform, self.model.titles, preselect).exec()
+
+    def build_native(self):
+        """Spiel mit amidecomp uebersetzen und als eigenstaendiges Linux-Programm bauen."""
+        t = self.current()
+        if not t:
+            return
+        try:
+            name, _, aga = native.sources([t.path])
+        except (native.NativeError, OSError) as e:
+            QMessageBox.information(self, "Natives Programm", str(e))
+            return
+        if not native.find_tool():
+            QMessageBox.information(self, "Natives Programm",
+                                    f"Dafuer wird amidecomp gebraucht:\n{native.URL}\n\n"
+                                    "Ist es schon installiert, waehle im naechsten Fenster das Programm aus.")
+            tool, _ = QFileDialog.getOpenFileName(self, "amidecomp auswaehlen", str(Path.home()))
+            if not tool:
+                return
+            native.remember_tool(tool)
+            if not native.find_tool():
+                QMessageBox.warning(self, "Natives Programm", "Diese Datei ist nicht ausfuehrbar.")
+                return
+        text = ("Die AGA-Fassung wird ohne Probelauf gebaut." if aga else
+                "Das Spiel startet jetzt in einem Fenster. Spiele moeglichst viel davon und schliesse es dann: "
+                "Was dabei laeuft, wird uebersetzt.")
+        if QMessageBox.question(self, "Natives Programm", f"{t.title}\n\n{text}\n\nNicht jedes Spiel laeuft: "
+                                "Wer Dateien ueber AmigaDOS laedt, wird nicht unterstuetzt.",
+                                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel) \
+                != QMessageBox.StandardButton.Ok:
+            return
+        out, _ = QFileDialog.getSaveFileName(self, "Programm speichern als", str(Path.home() / name))
+        if out:
+            self.run_logged("Natives Programm bauen", ["native", str(t.path), "-o", out], "Bauen fehlgeschlagen.")
 
     def toggle_fav(self):
         for p in self.selected_paths():

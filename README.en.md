@@ -78,6 +78,22 @@ On the command line:
     bin/forever.py iso custom -o c64.iso --system c-64 game.d64
     bin/forever.py iso build ... --debug   # journal on the serial console (troubleshooting)
 
+## Native programs from Amiga games
+
+*Titel → Als natives Programm bauen* translates a game from 68000 code to C and packs it into **a single Linux program file** that needs
+neither an emulator nor a Kickstart. F12 opens its settings (controls, picture, swapping disks).
+
+This requires the separate tool [amidecomp](https://github.com/bonbon08/amiga-decomp) (not public yet) as well as `gcc`, `cmake` and SDL 2. It is looked up in
+`$AMIDECOMP`, in the remembered choice and in the `PATH`. The game starts once in a window so the tool can learn: play as much as you can, then close it.
+Further passes add to what was learned.
+
+    bin/forever.py native data/amiga/titles/Games/game.rp9 -o game
+    bin/forever.py native disk1.adf disk2.adf -o game      # also .adz and SuperCard Pro dumps (.scp)
+    bin/forever.py native --aga disk1.adf -o game          # AGA game, runs in the interpreter
+
+**Not every game runs.** Games with their own loader have good chances. Anything that loads files through AmigaDOS, starts from hard disk or CD, or
+has copy protection that measures timing will not work. The finished program contains the game and must not be passed on.
+
 ## RP9 toolbox
 
 *Datei → RP9-Toolbox* (Ctrl+T) converts disk images, checks packages (or the whole library), shows info/manifest and unpacks.
@@ -106,10 +122,11 @@ used. The Image Builder only copies the Kickstarts that are needed to the image.
 |------|--------|
 | `data/amiga/`, `data/c64/` | imported titles, Workbench disks/HDFs, ROMs, gallery, manual (not in the repository) |
 | `data/skin/` | imported "Color Tiles" skin (not in the repository) |
-| `forever/` | program code (core, import, RP9 toolbox, Image Builder, GUI) |
+| `forever/` | program code (core, import, RP9 toolbox, native programs, Image Builder, GUI) |
 | `iso/build-base.sh` | builds the base live system; `--clean` deletes it (the package cache is kept) |
 | `iso/work/` | base system (~0.9 GB) + build directories (~2.5 GB) + package cache (~0.7 GB) |
 | `~/.local/share/forever-linux/` | working copies of the titles (saved games), backups |
+| `~/.local/share/forever-linux/native/` | what was learned, and finished native programs |
 | `~/.config/forever-linux/` | favourites, ratings, colour/theme |
 
 ## Not included

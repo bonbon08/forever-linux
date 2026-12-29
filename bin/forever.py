@@ -18,6 +18,10 @@
                  [--year J] [--publisher P] [--genre G] [--preview bild.png] medien...
   forever.py rp9 edit <x.rp9> [--title T] [--year J] ... [--add datei] [--remove name]
 
+  Native Programme (braucht amidecomp):
+  forever.py native <titel.rp9 | disk1.adf disk2.adf ...> [-o datei] [--aga]
+                 Spiel nach C uebersetzen und als eigenstaendiges Linux-Programm bauen
+
   Bootfaehige Images:
   forever.py iso base                  Basis-Livesystem bauen (einmalig, ~1 GB Download)
   forever.py iso build -o x.iso [--platform amiga|c64] [--name N] [--label L]
@@ -34,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from forever import core, rp9tool, imagebuilder, importer  # noqa: E402
+from forever import core, rp9tool, imagebuilder, importer, native  # noqa: E402
 
 
 def notify(msg):
@@ -285,6 +289,8 @@ def main(argv):
         print(f"{core.decrypt_roms(env, key)} ROMs nach {env.kickstarts} geschrieben.")
     elif cmd == "rp9":
         cmd_rp9(rest)
+    elif cmd == "native":
+        native.main(rest)
     elif cmd == "iso":
         cmd_iso(rest)
     else:

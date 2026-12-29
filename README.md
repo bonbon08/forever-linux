@@ -82,6 +82,22 @@ Per Kommandozeile:
     bin/forever.py iso custom -o c64.iso --system c-64 spiel.d64
     bin/forever.py iso build ... --debug   # Journal auf serielle Konsole (Fehlersuche)
 
+## Native Programme aus Amiga-Spielen
+
+*Titel → Als natives Programm bauen* übersetzt ein Spiel von 68000-Code nach C und packt es in **eine Linux-Programmdatei**, die
+weder Emulator noch Kickstart braucht. F12 öffnet darin die Einstellungen (Steuerung, Bild, Diskettenwechsel).
+
+Dafür wird das getrennte Werkzeug [amidecomp](https://github.com/bonbon08/amiga-decomp) gebraucht (noch nicht öffentlich), dazu `gcc`, `cmake` und SDL 2. Gesucht wird es
+in `$AMIDECOMP`, in der gemerkten Auswahl und im `PATH`. Zum Lernen startet das Spiel einmal im Fenster: möglichst viel spielen, dann schließen.
+Weitere Durchgänge ergänzen das Gelernte.
+
+    bin/forever.py native data/amiga/titles/Games/spiel.rp9 -o spiel
+    bin/forever.py native disk1.adf disk2.adf -o spiel     # auch .adz und SuperCard-Pro-Abtastungen (.scp)
+    bin/forever.py native --aga disk1.adf -o spiel         # AGA-Spiel, läuft im Interpreter
+
+**Nicht jedes Spiel läuft.** Gute Aussichten haben Spiele mit eigenem Lader. Was Dateien über AmigaDOS lädt, von Festplatte oder CD startet
+oder einen Kopierschutz mit Zeitmessung hat, geht nicht. Das fertige Programm enthält das Spiel und darf nicht weitergegeben werden.
+
 ## RP9-Toolbox
 
 *Datei → RP9-Toolbox* (Strg+T): Disk-Images konvertieren, Pakete prüfen (auch die ganze
@@ -112,10 +128,11 @@ benötigten Kickstarts auf das Image.
 |------|--------|
 | `data/amiga/`, `data/c64/` | Importierte Titel, Workbench-Disks/-HDFs, ROMs, Galerie, Handbuch (nicht im Repo) |
 | `data/skin/` | Importierter Skin „Color Tiles“ (nicht im Repo) |
-| `forever/` | Programmcode (Kern, Import, RP9-Toolbox, Image Builder, GUI) |
+| `forever/` | Programmcode (Kern, Import, RP9-Toolbox, native Programme, Image Builder, GUI) |
 | `iso/build-base.sh` | Bau des Basis-Livesystems; `--clean` löscht es (Paketcache bleibt) |
 | `iso/work/` | Basissystem (~0,9 GB) + Bauverzeichnisse (~2,5 GB) + Paketcache (~0,7 GB) |
 | `~/.local/share/forever-linux/` | Arbeitskopien der Titel (Spielstände), Sicherungen |
+| `~/.local/share/forever-linux/native/` | Gelerntes und fertige native Programme |
 | `~/.config/forever-linux/` | Favoriten, Bewertungen, Farbe/Theme |
 
 ## Nicht übernommen
