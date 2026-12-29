@@ -83,7 +83,7 @@ On the command line:
 *Titel → Als natives Programm bauen* translates a game from 68000 code to C and packs it into **a single Linux program file** that needs
 neither an emulator nor a Kickstart. F12 opens its settings (controls, picture, swapping disks).
 
-This requires the separate tool [amidecomp](https://github.com/bonbon08/amiga-decomp) (not public yet) as well as `gcc`, `cmake` and SDL 2. It is looked up in
+This requires the separate tool [amidecomp](https://github.com/bonbon08/amiga-decomp) as well as `gcc`, `cmake` and SDL 2. It is looked up in
 `$AMIDECOMP`, in the remembered choice and in the `PATH`. The game starts once in a window so the tool can learn: play as much as you can, then close it.
 Further passes add to what was learned.
 

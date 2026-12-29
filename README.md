@@ -87,7 +87,7 @@ Per Kommandozeile:
 *Titel → Als natives Programm bauen* übersetzt ein Spiel von 68000-Code nach C und packt es in **eine Linux-Programmdatei**, die
 weder Emulator noch Kickstart braucht. F12 öffnet darin die Einstellungen (Steuerung, Bild, Diskettenwechsel).
 
-Dafür wird das getrennte Werkzeug [amidecomp](https://github.com/bonbon08/amiga-decomp) gebraucht (noch nicht öffentlich), dazu `gcc`, `cmake` und SDL 2. Gesucht wird es
+Dafür wird das getrennte Werkzeug [amidecomp](https://github.com/bonbon08/amiga-decomp) gebraucht, dazu `gcc`, `cmake` und SDL 2. Gesucht wird es
 in `$AMIDECOMP`, in der gemerkten Auswahl und im `PATH`. Zum Lernen startet das Spiel einmal im Fenster: möglichst viel spielen, dann schließen.
 Weitere Durchgänge ergänzen das Gelernte.
 
