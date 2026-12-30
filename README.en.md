@@ -19,6 +19,8 @@ Requires `python3`, `python-pyqt6`, `fs-uae`, `vice` and, for importing the cont
 
 The interface is in German; menu names below are given as they appear.
 
+![The interface before importing any titles](docs/img/screenshot.png)
+
 ## Importing your own contents
 
 Import your installers once (nothing is installed, the `.msi` is only unpacked):

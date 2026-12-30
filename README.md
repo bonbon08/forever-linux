@@ -18,6 +18,8 @@ Benötigt: `python3`, `python-pyqt6`, `fs-uae`, `vice` und zum Übernehmen der I
 `msitools` (`msiextract`) **oder** `wine`. Für den Image Builder zusätzlich `util-linux`
 (unshare) und Internet für den einmaligen Bau des Basissystems.
 
+![Oberfläche vor dem Import, noch ohne Titel](docs/img/screenshot.png)
+
 ## Eigene Inhalte übernehmen
 
 Einmalig die eigenen Installer importieren (nichts wird installiert, die `.msi` wird nur
